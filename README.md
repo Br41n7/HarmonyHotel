@@ -83,8 +83,8 @@ A comprehensive, production-ready hotel management system built with Django, fea
 
 1. **Clone the repository**
 ```bash
-git clone <repository-url>
-cd hotel_management
+git clone https://github.com/br41n7/HarmonyHotel.git
+cd HarmonyHotel
 ```
 
 2. **Create virtual environment**
