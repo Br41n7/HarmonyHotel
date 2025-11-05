@@ -1,0 +1,45 @@
+services:
+  - type: web
+    name: hotel-management-system
+    env: python
+    region: oregon
+    plan: free
+    branch: main
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn config.wsgi:application"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: False
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: hotel-db
+          property: connectionString
+      - key: PAYSTACK_SECRET_KEY
+        sync: false
+      - key: PAYSTACK_PUBLIC_KEY
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: hotel-redis
+          property: connectionString
+
+databases:
+  - name: hotel-db
+    databaseName: hotel_management
+    user: hotel_user
+    region: oregon
+    plan: free
+
+services:
+  - type: redis
+    name: hotel-redis
+    region: oregon
+    plan: free
+    maxmemoryPolicy: allkeys-lru

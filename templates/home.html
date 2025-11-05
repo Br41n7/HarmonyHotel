@@ -1,0 +1,129 @@
+{% extends 'base/base.html' %}
+{% load static %}
+
+{% block title %}Home - Hotel Management System{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section bg-primary text-white py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <h1 class="display-4 fw-bold mb-4">Welcome to Our Hotel</h1>
+                <p class="lead mb-4">Experience luxury and comfort in the heart of the city. Book your perfect stay with us today.</p>
+                <a href="{% url 'rooms:list' %}" class="btn btn-light btn-lg">Browse Rooms</a>
+            </div>
+            <div class="col-lg-6">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800" alt="Hotel" class="img-fluid rounded shadow">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Why Choose Us</h2>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="bi bi-star-fill text-warning fs-1 mb-3"></i>
+                        <h5 class="card-title">Luxury Rooms</h5>
+                        <p class="card-text">Spacious and elegantly designed rooms with modern amenities.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="bi bi-credit-card text-success fs-1 mb-3"></i>
+                        <h5 class="card-title">Secure Payment</h5>
+                        <p class="card-text">Safe and secure online payment with Paystack integration.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center border-0 shadow-sm">
+                    <div class="card-body">
+                        <i class="bi bi-headset text-info fs-1 mb-3"></i>
+                        <h5 class="card-title">24/7 Support</h5>
+                        <p class="card-text">Round-the-clock customer support for all your needs.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Booking Section -->
+<section class="booking-section bg-light py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card shadow">
+                    <div class="card-body p-4">
+                        <h3 class="card-title text-center mb-4">Quick Room Search</h3>
+                        <form id="quickSearchForm">
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label class="form-label">Check-in Date</label>
+                                    <input type="date" class="form-control" id="checkIn" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Check-out Date</label>
+                                    <input type="date" class="form-control" id="checkOut" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Guests</label>
+                                    <input type="number" class="form-control" id="guests" min="1" value="1" required>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary w-100">Search Available Rooms</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5">
+    <div class="container text-center">
+        <h2 class="mb-4">Ready to Book Your Stay?</h2>
+        <p class="lead mb-4">Join thousands of satisfied guests who have experienced our hospitality.</p>
+        {% if not user.is_authenticated %}
+            <a href="{% url 'accounts:register' %}" class="btn btn-primary btn-lg me-2">Register Now</a>
+            <a href="{% url 'accounts:login' %}" class="btn btn-outline-primary btn-lg">Login</a>
+        {% else %}
+            <a href="{% url 'rooms:list' %}" class="btn btn-primary btn-lg">Browse Rooms</a>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.getElementById('quickSearchForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const checkIn = document.getElementById('checkIn').value;
+    const checkOut = document.getElementById('checkOut').value;
+    const guests = document.getElementById('guests').value;
+    
+    window.location.href = `{% url 'rooms:list' %}?check_in=${checkIn}&check_out=${checkOut}&occupancy=${guests}`;
+});
+
+// Set minimum date to today
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('checkIn').setAttribute('min', today);
+document.getElementById('checkOut').setAttribute('min', today);
+
+// Update checkout min date when checkin changes
+document.getElementById('checkIn').addEventListener('change', function() {
+    document.getElementById('checkOut').setAttribute('min', this.value);
+});
+</script>
+{% endblock %}
